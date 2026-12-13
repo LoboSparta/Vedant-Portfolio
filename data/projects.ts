@@ -1,218 +1,281 @@
-/**
- * ---------------------------------------------------------------------------
- * PROJECT DATA — this is the only file you need to edit to add or remove work.
- * ---------------------------------------------------------------------------
- *
- * To add a new project, append one object to the `projects` array below:
- *
- *   {
- *     id: "skillhouse-reel-09",
- *     title: "SkillHouse Reel 09",
- *     category: "Reels",
- *     youtubeId: "NEW_VIDEO_ID",
- *     priority: "good",
- *   }
- *
- * Everything else (description, role, skills, ordering, filtering, the grid,
- * the video viewer) is generated automatically. Only `id`, `title`,
- * `category` and `youtubeId` are required.
- *
- * Add `brand: "..."` to record which page or brand the work was published
- * under. It is shown in the project viewer and is not a filter.
- *
- * The `youtubeId` is the part of the URL after /shorts/ or after ?v=
- *   https://youtube.com/shorts/pTprEeQBLis  ->  "pTprEeQBLis"
- */
 
-/** The category a single (vertical) project belongs to. */
-export type Category = "Reels" | "AI Ads";
+export type Category =
+  | "Short-form Content"
+  | "Personal Projects"
+  | "AI Visual Production";
 
-/** Controls how much visual weight a project gets in the grid. */
 export type Priority = "featured" | "good" | "secondary";
+
+export type VideoShape = "vertical" | "landscape";
 
 export interface Project {
   id: string;
   title: string;
   category: Category;
   youtubeId: string;
-  /** Optional — defaults to true when priority is "featured". */
+  shape?: VideoShape;
   featured?: boolean;
-  /** Optional — defaults to "good". */
   priority?: Priority;
-  /**
-   * Optional — the page or brand the work was published under, e.g.
-   * "BeerBiceps SkillHouse" or "Dhaanessh.ai". Shown in the project viewer
-   * when present; simply omitted when it is not set.
-   */
   brand?: string;
-  /** Optional — falls back to the category description below. */
   description?: string;
-  /** Optional — falls back to the category role below. */
   role?: string[];
-  /** Optional — falls back to the category skills below. */
   skills?: string[];
 }
 
-/**
- * A project after defaults have been applied. Used by all components.
- * `brand` stays optional because it has no category-level fallback.
- */
 export interface ResolvedProject
   extends Required<Omit<Project, "featured" | "brand">> {
   featured: boolean;
   brand?: string;
 }
 
-/**
- * The filter options shown above the work grid.
- * "Long-Form" is not a project category: it shows the landscape podcast
- * collection from data/longform.ts instead of the vertical project grid.
- */
-export const filters = ["All", "Reels", "AI Ads", "Long-Form"] as const;
+export const filters = [
+  "All",
+  "Short-form Content",
+  "Personal Projects",
+  "Podcast Editing",
+  "AI Visual Production",
+] as const;
+
 export type Filter = (typeof filters)[number];
 
-/**
- * Generic, category-level fallbacks. These are intentionally plain — edit the
- * text here, or override it per project with `description` / `role` / `skills`.
- */
 const categoryDefaults: Record<
   Category,
   { description: string; role: string[]; skills: string[] }
 > = {
-  Reels: {
+  "Short-form Content": {
     description:
-      "Short-form vertical edit produced at BeerBiceps SkillHouse for Instagram Reels and YouTube Shorts.",
+      "Short-form content produced as part of BeerBiceps SkillHouse.",
     role: ["Video Editing", "Post-Production"],
-    skills: ["Editing", "Subtitles", "Sound Design", "Color Correction"],
+    skills: ["Editing", "Motion Graphics", "Sound Design"],
   },
-  "AI Ads": {
+  "Personal Projects": {
     description:
-      "Advertising creative produced at BeerBiceps SkillHouse, combining AI-assisted visuals with editing, motion graphics and sound design.",
-    role: ["Video Editing", "Motion Graphics", "AI-assisted Creative"],
-    skills: [
-      "Editing",
-      "Motion Graphics",
-      "AI-assisted Visuals",
-      "Sound Design",
-    ],
+      "Independent creative projects exploring video editing, motion graphics and AI-powered production.",
+    role: ["Creative Production", "Motion Graphics"],
+    skills: ["Motion Graphics", "Visual Storytelling"],
+  },
+  "AI Visual Production": {
+    description:
+      "Generative AI visuals created and integrated into video content.",
+    role: ["AI Visual Production"],
+    skills: ["Generative AI", "Visual Storytelling"],
   },
 };
 
-/**
- * Reels edited for the Dhaanessh.ai Instagram page — the distribution page for
- * SkillHouse content created under our founder. Same ecosystem as the work
- * published on the main BeerBiceps SkillHouse channels, not outside client work.
- */
-const dhaaneshReelDescription =
-  "Short-form vertical edit for the Dhaanessh.ai Instagram page, the distribution page for SkillHouse content created under our founder. Edited in-house as part of the BeerBiceps SkillHouse ecosystem.";
-
 export const projects: Project[] = [
-  // -------------------------------------------------------------- Featured
+  // SHORT-FORM CONTENT
+
   {
-    id: "skillhouse-ai-ad-01",
-    title: "Content Creation Empire — Promotional Ad",
-    category: "AI Ads",
-    youtubeId: "ELUwf25kz8o",
-    priority: "featured",
-    brand: "BeerBiceps SkillHouse",
-  },
-  {
-    id: "skillhouse-reel-05",
-    title: "3 Levels of Mentorship — Educational Reel",
-    category: "Reels",
+    id: "skillhouse-reel-01",
+    title: "Three Levels of Mentorship",
+    category: "Short-form Content",
     youtubeId: "G2hLTxG-Cak",
+    shape: "vertical",
     priority: "featured",
     brand: "BeerBiceps SkillHouse",
+    description:
+      "An educational short-form video explaining three levels of mentorship through motion graphics and visual storytelling.",
+    role: ["Video Editing", "Motion Graphics"],
+    skills: [
+      "Motion Graphics",
+      "Visual Storytelling",
+      "Short-form Editing",
+    ],
   },
   {
-    id: "skillhouse-ai-ad-02",
-    title: "Content Creation Empire — AI-Assisted Promotional Ad",
-    category: "AI Ads",
+    id: "skillhouse-ad-01",
+    title: "Content Empire — Promotional Ad",
+    category: "Short-form Content",
     youtubeId: "TqxdCpAV--o",
+    shape: "vertical",
     priority: "featured",
     brand: "BeerBiceps SkillHouse",
+    description:
+      "A promotional video for the Content Empire program, combining motion graphics with AI-assisted visuals.",
+    role: [
+      "Video Editing",
+      "Motion Graphics",
+      "AI Visual Production",
+    ],
+    skills: [
+      "Advertising",
+      "Motion Graphics",
+      "AI-assisted Visuals",
+    ],
+  },
+  {
+    id: "skillhouse-ad-02",
+    title: "Multi-Style AI Ad",
+    category: "Short-form Content",
+    youtubeId: "bay16F71V1Y",
+    shape: "vertical",
+    priority: "featured",
+    brand: "BeerBiceps SkillHouse",
+    description:
+      "An advertisement combining AI-assisted visuals across multiple artistic styles.",
+    role: ["Video Editing", "AI Visual Production"],
+    skills: [
+      "Advertising",
+      "AI-assisted Visuals",
+      "Visual Storytelling",
+    ],
   },
   {
     id: "skillhouse-reel-02",
-    title: "AI Productivity — Talking-Head Reel",
-    category: "Reels",
-    youtubeId: "8yPr0djWito",
-    priority: "featured",
+    title: "TAU Robotics",
+    category: "Short-form Content",
+    youtubeId: "atyl-ero9is",
+    shape: "vertical",
+    priority: "good",
     brand: "Dhaanessh.ai",
-    description: dhaaneshReelDescription,
+    description:
+      "A technology-focused short-form video featuring TAU Robotics, combining motion graphics and AI-assisted visuals. Produced as part of BeerBiceps SkillHouse.",
+    role: [
+      "Video Editing",
+      "Motion Graphics",
+      "AI Visual Production",
+    ],
+    skills: [
+      "Short-form Editing",
+      "Motion Graphics",
+      "AI-assisted Visuals",
+    ],
   },
   {
-    id: "skillhouse-ai-ad-05",
-    title: "Live Distribution Workshop — Promotional Ad 03",
-    category: "AI Ads",
-    youtubeId: "bay16F71V1Y",
-    priority: "featured",
+    id: "skillhouse-ad-03",
+    title: "Claude Workshop — Promotional Ad",
+    category: "Short-form Content",
+    youtubeId: "dgGBpukQhmw",
+    shape: "vertical",
+    priority: "good",
+    brand: "Dhaanessh.ai",
+    description:
+      "A promotional advertisement for a Claude workshop, combining motion graphics and AI-assisted visuals. Produced as part of BeerBiceps SkillHouse.",
+    role: [
+      "Video Editing",
+      "Motion Graphics",
+      "AI Visual Production",
+    ],
+    skills: [
+      "Advertising",
+      "Motion Graphics",
+      "AI-assisted Visuals",
+    ],
+  },
+  {
+    id: "skillhouse-ad-04",
+    title: "AI-Assisted Promotional Ad",
+    category: "Short-form Content",
+    youtubeId: "-552kHvDo_U",
+    shape: "vertical",
+    priority: "good",
     brand: "BeerBiceps SkillHouse",
+    description:
+      "A promotional advertisement incorporating AI-assisted visuals.",
+    role: ["Video Editing", "AI Visual Production"],
+    skills: ["Advertising", "AI-assisted Visuals"],
   },
   {
     id: "skillhouse-reel-03",
-    title: "AI Vaccine — AI-Assisted Educational Reel",
-    category: "Reels",
-    youtubeId: "j-8GIJeoIjc",
+    title: "AI-Generated Motion Graphics Reel",
+    category: "Short-form Content",
+    youtubeId: "T_XluHKHT-4",
+    shape: "vertical",
     priority: "featured",
-    brand: "Dhaanessh.ai",
-    description: dhaaneshReelDescription,
+    brand: "BeerBiceps SkillHouse",
+    description:
+      "A short-form video created entirely using Claude, primarily featuring motion graphics generated with provided creative resources.",
+    role: ["AI-assisted Production", "Motion Graphics"],
+    skills: [
+      "Claude AI",
+      "Motion Graphics",
+      "AI-assisted Production",
+    ],
   },
 
-  // ------------------------------------------------------------- More Work
+  // PERSONAL PROJECTS
+
   {
-    id: "skillhouse-ai-ad-03",
-    title: "Live Distribution Workshop — Promotional Ad",
-    category: "AI Ads",
-    youtubeId: "UTrKzF1spyo",
-    priority: "good",
-    brand: "BeerBiceps SkillHouse",
+    id: "personal-spotify",
+    title: "Spotify — SaaS Animation",
+    category: "Personal Projects",
+    youtubeId: "p8YpLJrnhyo",
+    shape: "landscape",
+    priority: "featured",
+    description:
+      "An independent SaaS-style motion graphics project showcasing Spotify's music-listening experience, interface and features using Claude and Fable.",
+    role: [
+      "Creative Direction",
+      "AI-assisted Production",
+      "Motion Graphics",
+    ],
+    skills: [
+      "Claude",
+      "Fable",
+      "SaaS Animation",
+      "UI Animation",
+    ],
   },
   {
-    id: "skillhouse-ai-ad-04",
-    title: "Live Distribution Workshop — Promotional Ad 02",
-    category: "AI Ads",
-    youtubeId: "-552kHvDo_U",
-    priority: "good",
-    brand: "BeerBiceps SkillHouse",
+    id: "personal-amazon",
+    title: "Amazon — SaaS Animation",
+    category: "Personal Projects",
+    youtubeId: "aukrskljD6A",
+    shape: "landscape",
+    priority: "featured",
+    description:
+      "An independent SaaS-style animation showcasing the Amazon shopping experience and application interface, created using Claude Sonnet.",
+    role: [
+      "Creative Direction",
+      "AI-assisted Production",
+      "Motion Graphics",
+    ],
+    skills: [
+      "Claude Sonnet",
+      "SaaS Animation",
+      "UI Animation",
+      "Motion Graphics",
+    ],
   },
   {
-    // Originally filed under Reels — it is an advertisement, so it now sits in
-    // AI Ads. Still published through the Dhaanessh.ai distribution page.
-    id: "skillhouse-reel-06",
-    title: "AI Workshop — Promotional Ad",
-    category: "AI Ads",
-    youtubeId: "dgGBpukQhmw",
+    id: "personal-youtube-intro",
+    title: "YouTube Video Intro / Trailer",
+    category: "Personal Projects",
+    youtubeId: "uN-NH5z7A94",
+    shape: "landscape",
     priority: "good",
-    brand: "Dhaanessh.ai",
-    description: dhaaneshReelDescription,
+    description:
+      "A YouTube video intro designed to establish the tone of the content through editing, pacing and visual storytelling.",
+    role: ["Video Editing", "Post-Production"],
+    skills: [
+      "Video Editing",
+      "Visual Storytelling",
+      "Pacing",
+    ],
   },
+
+  // AI VISUAL PRODUCTION
+
   {
-    id: "skillhouse-reel-04",
-    title: "Buzz by Jack Dorsey — News & Tech Reel",
-    category: "Reels",
-    youtubeId: "LWey6eEgotY",
-    priority: "good",
-    brand: "Dhaanessh.ai",
-    description: dhaaneshReelDescription,
-  },
-  {
-    id: "skillhouse-reel-07",
-    title: "Tornyol Mosquito-Killing Drone — Tech Explainer Reel",
-    category: "Reels",
-    youtubeId: "NK1Bxqlc1cQ",
-    priority: "good",
-    brand: "Dhaanessh.ai",
-    description: dhaaneshReelDescription,
-  },
-  {
-    id: "skillhouse-reel-08",
-    title: "Tau Robotics — Tech Explainer Reel",
-    category: "Reels",
-    youtubeId: "atyl-ero9is",
-    priority: "good",
-    brand: "Dhaanessh.ai",
-    description: dhaaneshReelDescription,
+    id: "bigbrain-phonepe",
+    title: "PhonePe — AI Visual Production",
+    category: "AI Visual Production",
+    youtubeId: "HVbe4RgjhS8",
+    shape: "vertical",
+    priority: "featured",
+    brand: "PhonePe",
+    description:
+      "A showcase of AI-generated visuals created using Higgsfield for a PhonePe YouTube video as part of my role at BigBrainCo. These visuals were integrated into the final video.",
+    role: [
+      "AI Visual Production",
+      "Visual Integration",
+    ],
+    skills: [
+      "Higgsfield",
+      "Generative AI",
+      "AI-assisted Video Editing",
+      "Visual Storytelling",
+    ],
   },
 ];
 
@@ -222,7 +285,6 @@ const priorityRank: Record<Priority, number> = {
   secondary: 2,
 };
 
-/** Applies category defaults and sorts strongest work first. */
 export function getProjects(): ResolvedProject[] {
   return projects
     .map((project) => {
@@ -231,6 +293,7 @@ export function getProjects(): ResolvedProject[] {
 
       return {
         ...project,
+        shape: project.shape ?? "vertical",
         priority,
         featured: project.featured ?? priority === "featured",
         description: project.description ?? defaults.description,
@@ -241,13 +304,13 @@ export function getProjects(): ResolvedProject[] {
     .sort((a, b) => priorityRank[a.priority] - priorityRank[b.priority]);
 }
 
-/** Filters the resolved list by the active category tab. */
 export function filterProjects(
   allProjects: ResolvedProject[],
   filter: Filter,
 ): ResolvedProject[] {
   if (filter === "All") return allProjects;
-  // Long-Form has no vertical projects; its episodes live in data/longform.ts.
-  if (filter === "Long-Form") return [];
-  return allProjects.filter((project) => project.category === filter);
+  if (filter === "Podcast Editing") return [];
+  return allProjects.filter(
+    (project) => project.category === filter,
+  );
 }
