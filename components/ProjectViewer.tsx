@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useCallback, useEffect, useRef } from "react";
@@ -30,9 +31,9 @@ export default function ProjectViewer({
   useEffect(() => {
     if (!project) return;
 
-    // Lock background scrolling while the viewer is open.
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+
     document.addEventListener("keydown", handleKeyDown);
     closeButtonRef.current?.focus();
 
@@ -43,6 +44,8 @@ export default function ProjectViewer({
   }, [project, handleKeyDown]);
 
   if (!project) return null;
+
+  const isLandscape = project.shape === "landscape";
 
   const embedUrl = `https://www.youtube-nocookie.com/embed/${project.youtubeId}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
 
@@ -56,11 +59,15 @@ export default function ProjectViewer({
     >
       <div
         onClick={(event) => event.stopPropagation()}
-        className="viewer-panel mx-auto w-full max-w-5xl rounded-[6px] border border-line bg-raise"
+        className={`viewer-panel mx-auto w-full rounded-[6px] border border-line bg-raise ${
+          isLandscape ? "max-w-6xl" : "max-w-5xl"
+        }`}
       >
-        {/* Top bar */}
-        <div className="flex items-center justify-between border-b border-line px-4 py-3 sm:px-6">
+        {/* TOP BAR */}
+
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-3 sm:px-6">
           <p className="label">{project.category}</p>
+
           <div className="flex items-center gap-1">
             <button
               type="button"
@@ -70,6 +77,7 @@ export default function ProjectViewer({
             >
               Prev
             </button>
+
             <button
               type="button"
               onClick={onNext}
@@ -78,6 +86,7 @@ export default function ProjectViewer({
             >
               Next
             </button>
+
             <button
               ref={closeButtonRef}
               type="button"
@@ -90,10 +99,25 @@ export default function ProjectViewer({
           </div>
         </div>
 
-        <div className="grid gap-0 md:grid-cols-[minmax(0,1fr)_300px]">
-          {/* Video — keeps its natural vertical ratio, never cropped. */}
-          <div className="flex items-center justify-center bg-black p-3 sm:p-6">
-            <div className="relative aspect-[9/16] h-[58vh] max-h-[640px] w-auto max-w-full overflow-hidden rounded-[3px] bg-black">
+        {/* VIDEO AND PROJECT DETAILS */}
+
+        <div
+          className={`grid gap-0 ${
+            isLandscape
+              ? "lg:grid-cols-[minmax(0,1fr)_300px]"
+              : "md:grid-cols-[minmax(0,1fr)_300px]"
+          }`}
+        >
+          {/* VIDEO PLAYER */}
+
+          <div className="flex min-w-0 items-center justify-center bg-black p-3 sm:p-6">
+            <div
+              className={`relative overflow-hidden rounded-[3px] bg-black ${
+                isLandscape
+                  ? "aspect-video w-full"
+                  : "aspect-[9/16] w-full max-w-[min(360px,32.625vh)]"
+              }`}
+            >
               <iframe
                 key={project.id}
                 src={embedUrl}
@@ -105,11 +129,19 @@ export default function ProjectViewer({
             </div>
           </div>
 
-          {/* Details — deliberately secondary to the video. */}
-          <div className="border-t border-line p-5 sm:p-6 md:border-l md:border-t-0">
+          {/* PROJECT DETAILS */}
+
+          <div
+            className={`border-t border-line p-5 sm:p-6 ${
+              isLandscape
+                ? "lg:border-l lg:border-t-0"
+                : "md:border-l md:border-t-0"
+            }`}
+          >
             <h2 className="font-display text-xl font-semibold tracking-[-0.01em] text-ink">
               {project.title}
             </h2>
+
             <p className="mt-3 text-sm leading-relaxed text-muted">
               {project.description}
             </p>
@@ -117,17 +149,24 @@ export default function ProjectViewer({
             {project.brand && (
               <div className="mt-6">
                 <p className="label">Published on</p>
-                <p className="mt-2 text-sm text-ink">{project.brand}</p>
+
+                <p className="mt-2 text-sm text-ink">
+                  {project.brand}
+                </p>
               </div>
             )}
 
             <div className="mt-6">
               <p className="label">Role</p>
-              <p className="mt-2 text-sm text-ink">{project.role.join(" · ")}</p>
+
+              <p className="mt-2 text-sm text-ink">
+                {project.role.join(" · ")}
+              </p>
             </div>
 
             <div className="mt-6">
               <p className="label">Skills</p>
+
               <ul className="mt-2 flex flex-wrap gap-2">
                 {project.skills.map((skill) => (
                   <li
