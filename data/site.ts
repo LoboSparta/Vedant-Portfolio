@@ -1,28 +1,17 @@
-/**
- * ---------------------------------------------------------------------------
- * SITE CONTENT — name, navigation, experience, tools and contact links.
- * ---------------------------------------------------------------------------
- * Edit the text here rather than inside the components.
- * The contact links at the bottom of this file are placeholders: fill them in
- * before you publish the site.
- */
 
 export const profile = {
   name: "Vedant Thakur",
-  title: "Video Editor & Content Creator",
-  /** The large statement under the name in the hero. */
-  headline: "Video editing shaped by pace, story and sound.",
-  /** The range of work, in plain words. */
+  title: "Video Editor | AI Video Editor",
+  headline:
+    "Blending video editing, motion graphics and AI-powered creativity.",
   positioning:
-    "Short-form Reels · AI-assisted ads · Long-form podcasts · Motion graphics · Educational content",
-  location: "India",
-  /** Alt text for the hero portrait (public/images/vedant-thakur.jpg). */
+    "Short-form & Long-form Editing · AI-assisted Video Editing · Motion Graphics · Generative AI Visuals",
+  location: "Mumbai, India",
   portraitAlt: "Portrait of Vedant Thakur",
 } as const;
 
-/** Used for the page description, Open Graph and Twitter previews. */
 export const siteDescription =
-  "Video editor and content creator specializing in short-form Reels, AI-assisted ads, long-form podcast editing, motion graphics and educational content.";
+  "Mumbai-based Video Editor and AI Video Editor specializing in short-form and long-form content, AI-assisted video editing, motion graphics, SaaS animations and generative AI visual production.";
 
 export const navLinks = [
   { label: "Work", href: "#work" },
@@ -42,19 +31,36 @@ export interface ExperienceItem {
 
 export const experience: ExperienceItem[] = [
   {
+    company: "BigBrainCo",
+    role: "Video Editor",
+    type: "Full-time",
+    period: "October 2026 – Present",
+    summary:
+      "Transitioned internally from BeerBiceps SkillHouse to BigBrainCo, a media agency within the BeerBiceps group. Working across client projects, long-form content, short-form videos and AI-assisted video production.",
+    points: [
+      "Long-form YouTube videos and educational courses",
+      "Short-form content and Instagram Reels",
+      "AI-assisted video editing and generative AI visuals",
+      "Motion graphics and AI-powered creative workflows",
+      "Leading course editing and collaborating with other editors",
+      "Client-focused video editing and post-production",
+    ],
+  },
+  {
     company: "BeerBiceps SkillHouse",
     role: "Video Editor",
     type: "Full-time",
-    period: "December 2025 – Present",
+    period: "December 2025 – September 2026",
     summary:
-      "My first full-time video editing role, and where most of the work on this site was made. I edit across short-form and long-form, advertising and educational content.",
+      "Worked across advertising, educational content and social media videos, combining conventional video editing with motion graphics and AI-assisted creative production.",
     points: [
-      "Instagram Reels, YouTube Shorts and other short-form content",
-      "Long-form content, social media advertisements and educational content",
-      "AI-assisted UGC and talking-head creatives",
-      "Motion graphics, subtitles, sound design and colour correction",
+      "Instagram Reels, YouTube Shorts and promotional advertisements",
+      "AI-assisted video editing and advertising creatives",
+      "AI-generated UGC and talking-head creatives",
+      "Educational course editing and production",
+      "Motion graphics, sound design and colour correction",
       "Masking, tracking and post-production finishing",
-      "Working alongside the creative and marketing teams",
+      "Collaboration with creative and marketing teams",
     ],
   },
   {
@@ -63,16 +69,48 @@ export const experience: ExperienceItem[] = [
     type: "Freelance",
     period: "March 2026 – Present",
     summary:
-      "Content production for a cricket academy — I handle it end to end, from the camera on the ground to the post going live on Instagram.",
+      "End-to-end social media content production for a cricket academy, from shooting on the ground to publishing the finished videos on Instagram.",
     points: [
-      "Shooting cricket content at the academy",
-      "Editing Reels, training videos and promotional sports content",
-      "Post-production and finishing",
-      "Publishing the finished content on Instagram",
-      "Around 10–15 Reels completed so far",
+      "On-location cricket content shooting",
+      "Instagram Reels and training videos",
+      "Promotional sports content",
+      "Video editing and post-production",
+      "Content publishing on Instagram",
     ],
   },
 ];
+
+export interface ClientItem {
+  name: string;
+  role: string;
+  description: string;
+}
+
+export const selectedClients = {
+  title: "Selected Client Experience",
+  intro:
+    "Selected client projects handled as part of my role at BigBrainCo.",
+  clients: [
+    {
+      name: "Forrest Galante",
+      role: "Short-form Video Editor",
+      description:
+        "Edited Instagram Reels, focusing on pacing, visual storytelling and audience engagement.",
+    },
+    {
+      name: "Dr. Divya Cures",
+      role: "Lead Video Editor — Educational Course",
+      description:
+        "Led the course editing process while editing content and coordinating work alongside other editors.",
+    },
+    {
+      name: "PhonePe",
+      role: "AI Visual Production",
+      description:
+        "Created AI-generated visuals using Higgsfield and integrated them into the final YouTube video.",
+    },
+  ] as ClientItem[],
+};
 
 export interface CourseItem {
   name: string;
@@ -81,9 +119,11 @@ export interface CourseItem {
 
 export const courseWork = {
   intro:
-    "Alongside social content, I've worked on educational course production at BeerBiceps SkillHouse.",
+    "Educational course production and editing experience at BeerBiceps SkillHouse.",
   courses: [
-    { name: "Content Creation for Business" },
+    {
+      name: "Content Creation for Business",
+    },
     {
       name: "Premiere Pro Basics",
       detail: "Intro slate design and bonus module production.",
@@ -93,10 +133,17 @@ export const courseWork = {
 
 export const about = {
   paragraphs: [
-    "I started editing on my phone, cutting clips for social media because I wanted them to look better than they did. That turned into editing my own YouTube and vlog content, which is where I actually learned pacing, sound, and how much a single cut can change the way something feels.",
-    "That's roughly 2+ years of hands-on editing — personal and social work first, professional work after. Since December 2025 I've been a full-time Video Editor at BeerBiceps SkillHouse, working across short-form, advertising and educational content, and using AI tools where they genuinely speed the creative work up.",
-    "Alongside that I freelance with CreedStar Sports, a cricket academy, where I'm on the ground with the camera as well as behind the timeline — shooting, editing, finishing and publishing the content myself.",
-    "A lot of my work lives in vertical video. I like the constraint: you get a few seconds and a small frame, so the cut, the sound and the text all have to earn their place. Long-form podcast editing is the opposite problem — pacing and continuity over a much longer runtime — and I enjoy both.",
+    "I'm a Mumbai-based Video Editor and AI Video Editor with over two years of hands-on editing experience, including more than a year of professional experience within the BeerBiceps group of companies.",
+
+    "My journey started with editing social media videos on my phone and creating my own YouTube vlogs. That interest developed into a professional career spanning short-form content, advertising, educational courses and long-form video editing.",
+
+    "I specialize in combining traditional video editing workflows with AI-powered creative tools. My work includes AI-assisted video editing, generative AI visuals, motion graphics, SaaS-style animations and advertising creatives. I use tools such as Claude, Higgsfield and ChatGPT to develop visual concepts, generate creative assets and integrate them into finished videos.",
+
+    "I started my professional career at BeerBiceps SkillHouse in December 2025 and transitioned internally to BigBrainCo in October 2026. My work now includes client projects, YouTube videos, educational courses, short-form content and AI-assisted visual production. I've also worked on long-form podcast editing for The Ranveer Show.",
+
+    "I approach AI as an extension of my editing skills rather than a replacement for them. My focus remains on storytelling, pacing, visual consistency and creative execution, while using AI to explore new production techniques and expand creative possibilities.",
+
+    "Alongside my full-time role, I freelance with CreedStar Sports, handling content production from shooting and editing to publishing.",
   ],
 };
 
@@ -108,24 +155,18 @@ export const tools = {
     "Photoshop",
     "Canva",
   ],
-  ai: ["ChatGPT", "Flow AI", "Higgsfield", "ElevenLabs"],
+  ai: [
+    "Claude",
+    "ChatGPT",
+    "Higgsfield",
+    "Flow AI",
+    "ElevenLabs",
+  ],
 };
 
-/**
- * ---------------------------------------------------------------------------
- * CONTACT LINKS — REPLACE THESE BEFORE PUBLISHING
- * ---------------------------------------------------------------------------
- * Leave a value as an empty string ("") and the site will show a clearly
- * marked placeholder instead of a broken link. Fill in the real values:
- *
- *   email: "vedant@example.com"
- *   linkedin: "https://www.linkedin.com/in/your-handle"
- */
 export interface ContactLink {
   label: string;
-  /** Text shown on screen. Leave "" to show the placeholder note. */
   value: string;
-  /** Full URL. Leave "" to show the placeholder note. */
   href: string;
 }
 
@@ -145,9 +186,7 @@ export const contact: ContactLink[] = [
     value: "+91 93729 13003",
     href: "tel:+919372913003",
   },
-  // To add more (Instagram, YouTube, …) copy the shape above. An entry left
-  // with empty strings will render as a clearly marked placeholder instead.
 ];
 
-/** Used for metadata / Open Graph. Update this if you add a custom domain. */
-export const siteUrl = "https://vedant-portfolio-sigma.vercel.app/";
+export const siteUrl =
+  "https://vedant-portfolio-sigma.vercel.app/";
