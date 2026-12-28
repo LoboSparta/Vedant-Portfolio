@@ -9,6 +9,7 @@ interface VideoThumbnailProps {
   className?: string;
   shape?: "vertical" | "landscape";
   loading?: "lazy" | "eager";
+  compact?: boolean;
 }
 
 /* CUSTOM PORTFOLIO THUMBNAILS */
@@ -24,12 +25,19 @@ const customThumbnails: Record<string, string> = {
 
 function sourcesFor(
   youtubeId: string,
-  shape: "vertical" | "landscape"
+  shape: "vertical" | "landscape",
+  compact: boolean,
 ) {
   const base = `https://i.ytimg.com/vi/${youtubeId}`;
 
   const youtubeSources =
-    shape === "landscape"
+    shape === "landscape" && compact
+      ? [
+          `${base}/hqdefault.jpg`,
+          `${base}/mqdefault.jpg`,
+          `${base}/hq720.jpg`,
+        ]
+      : shape === "landscape"
       ? [
           `${base}/maxresdefault.jpg`,
           `${base}/hq720.jpg`,
@@ -54,8 +62,9 @@ export default function VideoThumbnail({
   className = "",
   shape = "vertical",
   loading = "lazy",
+  compact = false,
 }: VideoThumbnailProps) {
-  const sources = sourcesFor(youtubeId, shape);
+  const sources = sourcesFor(youtubeId, shape, compact);
   const [index, setIndex] = useState(0);
 
   const tryNext = () =>
