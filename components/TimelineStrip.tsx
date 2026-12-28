@@ -1,4 +1,7 @@
 
+"use client";
+
+import { useEffect, useRef } from "react";
 import VideoThumbnail from "./VideoThumbnail";
 import { getProjects } from "@/data/projects";
 import { longFormCollection } from "@/data/longform";
@@ -57,80 +60,178 @@ function Waveform() {
 
 /* ANIMATED PORTFOLIO TIMELINE */
 
-export default function TimelineStrip() {
-  const projects = getProjects().filter(
-    (project) =>
-      project.featured || project.shape === "landscape"
-  );
+const GAP = 12;
+const CYCLE_MS = 90_000;
+const FRAME_MS = 1000 / 30;
 
-  const podcasts = longFormCollection.episodes
-    .slice(0, 2)
-    .map((episode) => episode.id);
+const projects = getProjects().filter(
+  (project) => project.featured || project.shape === "landscape",
+);
 
-  const clips: Clip[] = [];
+const podcasts = longFormCollection.episodes.slice(0, 2).map((episode) => episode.id);
 
-  projects.forEach((project, index) => {
-    clips.push({
-      kind:
-        project.shape === "landscape" ? "wide" : "tall",
-      id: project.youtubeId,
-    });
-
-    const podcastIndex = Math.floor(index / 2);
-
-    if (index % 2 === 1 && podcasts[podcastIndex]) {
-      clips.push({
-        kind: "wide",
-        id: podcasts[podcastIndex],
-      });
-    }
+const clips: Clip[] = [];
+projects.forEach((project, index) => {
+  clips.push({
+    kind: project.shape === "landscape" ? "wide" : "tall",
+    id: project.youtubeId,
   });
+  const podcastIndex = Math.floor(index / 2);
+  if (index % 2 === 1 && podcasts[podcastIndex]) {
+    clips.push({ kind: "wide", id: podcasts[podcastIndex] });
+  }
+});
 
-  const copies = [0, 1, 2, 3];
+const ratio = (clip: Clip) => clip.kind === "tall" ? 9 / 16 : 16 / 9;
+const periodRatio = clips.reduce((sum, clip) => sum + ratio(clip), 0);
+const periodGap = clips.length * GAP;
 
+// Calculate a static initial layout too: the filmstrip is visible before
+// hydration, when motion is reduced, and even if animation never starts.
+const copies = [0, 1, 2, 3];
+const cells = copies.flatMap((copy) => {
+  let widthRatio = copy * periodRatio;
+  let gap = copy * periodGap;
+  return clips.map((clip, index) => {
+    const cell = { clip, key: `${copy}-${index}`, widthRatio, gap };
+    widthRatio += ratio(clip);
+    gap += GAP;
+    return cell;
+  });
+});
+
+function VideoTrack() {
+  const track = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const rail = track.current;
+    if (!rail) return;
+    const tiles = Array.from(rail.querySelectorAll<HTMLElement>(".video-clip"));
+    if (!tiles.length) return;
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const started = performance.now();
+    let height = 0;
+    let width = 0;
+    let period = 0;
+    let frame = 0;
+    let lastPaint = 0;
+    let inView = false;
+
+    // Move ordinary positioned DOM tiles, never a wide transform/composited
+    // layer. Offscreen tiles stay clipped in a viewport-sized container.
+    // WebKit can discard large animated surfaces while the page is scrolled.
+    const paint = (now: number) => {
+      if (period <= 0) return;
+      const phase = reduced.matches ? 0 : ((now - started) % CYCLE_MS) / CYCLE_MS;
+      const offset = phase * period;
+      tiles.forEach((tile, index) => {
+        const cell = cells[index];
+        const left = cell.widthRatio * height + cell.gap - offset;
+        const tileWidth = ratio(cell.clip) * height;
+        // Do not continuously paint the dozens of thumbnails far outside
+        // the viewport; keep an extra margin so entering tiles are ready.
+        const near = left + tileWidth >= -430 && left <= width + 430;
+        if (near) {
+          tile.style.left = `${left.toFixed(2)}px`;
+          tile.style.visibility = "visible";
+        } else {
+          tile.style.visibility = "hidden";
+        }
+      });
+      lastPaint = now;
+    };
+
+    const tick = (now: number) => {
+      frame = 0;
+      if (!inView || document.hidden || reduced.matches) return;
+      if (now - lastPaint >= FRAME_MS) paint(now);
+      frame = window.requestAnimationFrame(tick);
+    };
+
+    const syncViewport = () => {
+      const rect = rail.getBoundingClientRect();
+      const visible = rect.bottom > 0 && rect.top < window.innerHeight;
+      const resumed = visible && !inView;
+      inView = visible;
+      if (!inView || document.hidden || reduced.matches) {
+        if (frame) window.cancelAnimationFrame(frame);
+        frame = 0;
+        if (reduced.matches) paint(performance.now());
+        return;
+      }
+      // Force an actual paint immediately after scrolling back; never rely
+      // on the browser retaining an animated layer while the track is away.
+      if (resumed || !frame) paint(performance.now());
+      if (!frame) frame = window.requestAnimationFrame(tick);
+    };
+
+    const measure = () => {
+      height = tiles[0].getBoundingClientRect().height;
+      width = rail.clientWidth;
+      period = periodRatio * height + periodGap;
+      paint(performance.now());
+      syncViewport();
+    };
+
+    measure();
+    const observer = typeof ResizeObserver !== "undefined"
+      ? new ResizeObserver(measure)
+      : null;
+    observer?.observe(rail);
+    window.addEventListener("scroll", syncViewport, { passive: true });
+    window.addEventListener("resize", measure, { passive: true });
+    window.addEventListener("pageshow", measure);
+    document.addEventListener("visibilitychange", measure);
+    if (reduced.addEventListener) reduced.addEventListener("change", measure);
+    else reduced.addListener(measure);
+
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      observer?.disconnect();
+      window.removeEventListener("scroll", syncViewport);
+      window.removeEventListener("resize", measure);
+      window.removeEventListener("pageshow", measure);
+      document.removeEventListener("visibilitychange", measure);
+      if (reduced.removeEventListener) reduced.removeEventListener("change", measure);
+      else reduced.removeListener(measure);
+    };
+  }, []);
+
+  return (
+    <div ref={track} className="video-track">
+      {cells.map(({ clip, key, widthRatio, gap }) => (
+        <div
+          key={key}
+          className={`clip video-clip ${clip.kind === "tall" ? "clip-tall" : "clip-wide"}`}
+          style={{ left: `calc(var(--clip-h) * ${widthRatio} + ${gap}px)` }}
+        >
+          <VideoThumbnail
+            youtubeId={clip.id}
+            alt=""
+            loading="eager"
+            compact
+            shape={clip.kind === "tall" ? "vertical" : "landscape"}
+          />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export default function TimelineStrip() {
   return (
     <div className="strip" aria-hidden="true">
       {/* VIDEO TRACK */}
-
       <div className="strip-row">
         <span className="strip-gutter">V1</span>
-
         <div className="playhead" />
-
-        <div className="track py-3">
-          {copies.map((copy) => (
-            <div key={copy} className="track-segment flex shrink-0">
-              {clips.map((clip, index) => (
-                <div
-                  key={`${copy}-${clip.id}-${index}`}
-                  className={`clip ${
-                    clip.kind === "tall"
-                      ? "clip-tall"
-                      : "clip-wide"
-                  }`}
-                >
-                  <VideoThumbnail
-                    youtubeId={clip.id}
-                    alt=""
-                    loading="eager"
-                    shape={
-                      clip.kind === "tall"
-                        ? "vertical"
-                        : "landscape"
-                    }
-                  />
-                </div>
-              ))}
-            </div>
-          ))}
-        </div>
+        <VideoTrack />
       </div>
 
       {/* AUDIO TRACK */}
-
       <div className="strip-row border-t border-line">
         <span className="strip-gutter">A1</span>
-
         <div className="track track-slow py-2">
           {copies.map((copy) => (
             <div key={copy} className="track-segment shrink-0">

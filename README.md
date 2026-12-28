@@ -19,7 +19,7 @@ A single-page portfolio with these sections:
 | Selected Work | Featured projects in a large grid, the rest in a smaller grid, filtered by All / Reels / AI Ads / Long-Form |
 | Long-Form collection | The Ranveer Show podcast episodes in a 16:9 player (inside Selected Work) |
 | Project viewer | Opens on click — full vertical video plus title, category, description, role and skills |
-| Experience | BeerBiceps SkillHouse and CreedStar Sports |
+| Experience | BigBrainCo and BeerBiceps SkillHouse |
 | Educational Content | Course production work |
 | About | Short personal introduction |
 | Tools | Software and AI tools |

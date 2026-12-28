@@ -110,9 +110,7 @@ export default function Hero() {
                       </p>
 
                       <p className="mt-0.5 text-sm text-muted">
-                        {item.type.toLowerCase() === "freelance"
-                          ? item.role.replace(/^Freelance\s+/i, "")
-                          : item.role}{" "}
+                        {item.role}{" "}
                         · {item.type}
                       </p>
                     </li>

@@ -63,21 +63,6 @@ export const experience: ExperienceItem[] = [
       "Collaboration with creative and marketing teams",
     ],
   },
-  {
-    company: "CreedStar Sports",
-    role: "Freelance Video Editor & Content Creator",
-    type: "Freelance",
-    period: "March 2026 – Present",
-    summary:
-      "End-to-end social media content production for a cricket academy, from shooting on the ground to publishing the finished videos on Instagram.",
-    points: [
-      "On-location cricket content shooting",
-      "Instagram Reels and training videos",
-      "Promotional sports content",
-      "Video editing and post-production",
-      "Content publishing on Instagram",
-    ],
-  },
 ];
 
 export interface ClientItem {
@@ -143,7 +128,6 @@ export const about = {
 
     "I approach AI as an extension of my editing skills rather than a replacement for them. My focus remains on storytelling, pacing, visual consistency and creative execution, while using AI to explore new production techniques and expand creative possibilities.",
 
-    "Alongside my full-time role, I freelance with CreedStar Sports, handling content production from shooting and editing to publishing.",
   ],
 };
 

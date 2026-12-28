@@ -169,9 +169,7 @@ body::before {
   width: max-content;
 }
 
-/* Each repeat moves by its own exact width, rather than animating a very
-   wide composited track. This avoids a large retained GPU surface that can
-   be discarded or painted blank when the timeline leaves the viewport. */
+/* Only the lightweight audio waveform uses a translated CSS track. */
 .track-segment {
   flex: 0 0 auto;
   animation: track-scroll 90s linear infinite;
@@ -201,12 +199,29 @@ body::before {
   background: #17171b;
 }
 
+/* Keep the V1 layer exactly as wide as the visible rail. Every thumbnail
+   is an ordinary positioned element, without a transform or animation. */
+.video-track {
+  position: relative;
+  width: 100%;
+  height: calc(var(--clip-h) + 24px);
+  overflow: hidden;
+}
+
+.video-track .video-clip {
+  position: absolute;
+  top: 12px;
+  margin-right: 0;
+}
+
 .clip-tall {
   aspect-ratio: 9 / 16;
+  width: calc(var(--clip-h) * 0.5625);
 }
 
 .clip-wide {
   aspect-ratio: 16 / 9;
+  width: calc(var(--clip-h) * 1.7777777778);
 }
 
 .playhead {
