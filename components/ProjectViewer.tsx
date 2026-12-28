@@ -132,7 +132,7 @@ export default function ProjectViewer({
           {/* PROJECT DETAILS */}
 
           <div
-            className={`border-t border-line p-5 sm:p-6 ${
+            className={`min-w-0 break-words border-t border-line p-5 sm:p-6 ${
               isLandscape
                 ? "lg:border-l lg:border-t-0"
                 : "md:border-l md:border-t-0"
@@ -145,6 +145,16 @@ export default function ProjectViewer({
             <p className="mt-3 text-sm leading-relaxed text-muted">
               {project.description}
             </p>
+
+            <a
+              href={`https://www.youtube.com/watch?v=${project.youtubeId}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-flex min-h-[44px] items-center text-sm text-muted underline underline-offset-4 hover:text-ink"
+            >
+              Watch on YouTube
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
 
             {project.brand && (
               <div className="mt-6">

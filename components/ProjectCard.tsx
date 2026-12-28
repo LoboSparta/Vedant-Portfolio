@@ -23,7 +23,7 @@ export default function ProjectCard({
       type="button"
       onClick={() => onOpen(project)}
       aria-label={`Play ${project.title} — ${project.category}`}
-      className="group block w-full text-left"
+      className="group block w-full min-w-0 text-left"
     >
       <div
         className={`relative overflow-hidden rounded-[4px] border border-line bg-card transition-colors duration-500 ease-editorial group-hover:border-accent/70 group-focus-visible:border-accent/70 ${
@@ -59,7 +59,7 @@ export default function ProjectCard({
 
       <div className="mt-3 flex flex-col items-start gap-1.5">
         <h3
-          className={`font-display font-semibold tracking-[-0.01em] text-ink ${
+          className={`font-display break-words font-semibold tracking-[-0.01em] text-ink ${
             isFeatured ? "text-base sm:text-lg" : "text-sm"
           }`}
         >
@@ -73,7 +73,7 @@ export default function ProjectCard({
               : "text-[11px] text-muted"
           }`}
         >
-          {project.category}
+          {project.workflow ?? project.category}
         </span>
       </div>
     </button>

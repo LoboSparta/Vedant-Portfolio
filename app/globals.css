@@ -143,8 +143,7 @@ body::before {
 .strip-row {
   position: relative;
   overflow: hidden;
-  /* Space for the V1 / A1 gutter, so the track itself has no padding and
-     its -25% loop shift is exact. */
+  /* Keep the V1 / A1 gutter clear of the moving clips. */
   padding-left: 2.75rem;
 }
 
@@ -168,19 +167,26 @@ body::before {
 .track {
   display: flex;
   width: max-content;
-  animation: track-scroll 90s linear infinite;
-  will-change: transform;
 }
 
-.track-slow {
+/* Each repeat moves by its own exact width, rather than animating a very
+   wide composited track. This avoids a large retained GPU surface that can
+   be discarded or painted blank when the timeline leaves the viewport. */
+.track-segment {
+  flex: 0 0 auto;
+  animation: track-scroll 90s linear infinite;
+}
+
+.track-slow .track-segment {
   animation-duration: 140s;
 }
 
-/* The track holds four identical copies, so moving it -25% is exactly one
-   full period (no jump), and there is always content on very wide screens. */
 @keyframes track-scroll {
+  from {
+    transform: translateX(0);
+  }
   to {
-    transform: translate3d(-25%, 0, 0);
+    transform: translateX(-100%);
   }
 }
 
@@ -227,6 +233,8 @@ body::before {
 .wave {
   display: block;
   flex: none;
+  width: max(1500px, 100vw);
+  height: 40px;
   color: rgba(238, 234, 226, 0.34);
 }
 
@@ -313,7 +321,7 @@ body::before {
     transition: none;
   }
 
-  .track {
+  .track-segment {
     animation: none;
   }
 

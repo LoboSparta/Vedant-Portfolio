@@ -11,8 +11,8 @@ export default function Contact() {
             Let&rsquo;s Work Together.
           </h2>
           <p className="mt-5 max-w-lg text-base leading-relaxed text-muted">
-            Open to editing work across short-form, advertising, long-form
-            podcast and content production projects. The fastest way to reach
+            Open to editing work across short-form, advertising, YouTube videos,
+            podcasts and content production projects. The fastest way to reach
             me is email.
           </p>
         </div>
