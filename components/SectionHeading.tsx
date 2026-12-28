@@ -23,8 +23,8 @@ export default function SectionHeading({
         aria-hidden="true"
         className="absolute -top-px left-0 h-px w-14 bg-accent"
       />
-      <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-10">
-        <div>
+      <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+        <div className="min-w-0">
           <h2 className="font-display text-4xl font-bold tracking-[-0.03em] text-ink sm:text-5xl md:text-6xl">
             {title}
           </h2>
@@ -34,7 +34,7 @@ export default function SectionHeading({
             </p>
           ) : null}
         </div>
-        {aside ? <div className="md:pb-2">{aside}</div> : null}
+        {aside ? <div className="min-w-0 lg:max-w-[56%] lg:pb-2">{aside}</div> : null}
       </div>
     </div>
   );

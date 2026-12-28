@@ -37,6 +37,7 @@ function Waveform() {
 
   return (
     <svg
+      preserveAspectRatio="none"
       className="wave"
       width={width}
       height={WAVE_HEIGHT}
@@ -98,7 +99,7 @@ export default function TimelineStrip() {
 
         <div className="track py-3">
           {copies.map((copy) => (
-            <div key={copy} className="flex shrink-0">
+            <div key={copy} className="track-segment flex shrink-0">
               {clips.map((clip, index) => (
                 <div
                   key={`${copy}-${clip.id}-${index}`}
@@ -111,6 +112,7 @@ export default function TimelineStrip() {
                   <VideoThumbnail
                     youtubeId={clip.id}
                     alt=""
+                    loading="eager"
                     shape={
                       clip.kind === "tall"
                         ? "vertical"
@@ -131,7 +133,9 @@ export default function TimelineStrip() {
 
         <div className="track track-slow py-2">
           {copies.map((copy) => (
-            <Waveform key={copy} />
+            <div key={copy} className="track-segment shrink-0">
+              <Waveform />
+            </div>
           ))}
         </div>
       </div>

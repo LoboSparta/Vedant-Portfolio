@@ -56,6 +56,10 @@ export default function ProjectGrid() {
     (project) => project.category === "Short-form Content",
   );
 
+  const youtubeVideos = visible.filter(
+    (project) => project.category === "YouTube Videos",
+  );
+
   const personalProjects = visible.filter(
     (project) => project.category === "Personal Projects",
   );
@@ -101,7 +105,7 @@ export default function ProjectGrid() {
     >
       <SectionHeading
         title="Selected Work"
-        description="A collection of short-form content, AI-assisted video editing, motion graphics, personal projects and long-form podcast editing."
+        description="A collection of YouTube videos, short-form content, podcast editing, AI-assisted visuals and motion graphics."
         aside={
           <CategoryFilter
             active={activeFilter}
@@ -176,6 +180,33 @@ export default function ProjectGrid() {
                 </div>
               </>
             )}
+          </div>
+        )}
+
+        {/* YOUTUBE VIDEOS */}
+
+        {youtubeVideos.length > 0 && (
+          <div
+            id="youtube-videos"
+            className={activeFilter === "All" ? "mt-20 scroll-mt-24 md:mt-28" : "mt-10 scroll-mt-24 md:mt-14"}
+          >
+            <Reveal>
+              <div className="mb-8">
+                <h3 className="font-display text-2xl font-semibold tracking-tight text-ink">
+                  YouTube Videos
+                </h3>
+                <p className="mt-2 text-sm text-muted">
+                  Selected long-form YouTube projects I edited.
+                </p>
+              </div>
+            </Reveal>
+            <div className="grid min-w-0 grid-cols-1 gap-x-7 gap-y-10 sm:grid-cols-2">
+              {youtubeVideos.map((project, index) => (
+                <Reveal key={project.id} delay={index * 70} className="min-w-0">
+                  <ProjectCard project={project} onOpen={openProject} variant="featured" />
+                </Reveal>
+              ))}
+            </div>
           </div>
         )}
 

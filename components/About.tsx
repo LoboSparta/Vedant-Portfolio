@@ -22,7 +22,7 @@ export default function About() {
           <dl className="md:border-l md:border-line md:pl-10">
             <div className="border-t border-line py-4 md:border-t-0 md:pt-0">
               <dt className="label">Focus</dt>
-              <dd className="mt-2 text-sm text-ink">Short-form, ads and long-form podcasts</dd>
+              <dd className="mt-2 text-sm text-ink">YouTube videos, short-form, ads and podcasts</dd>
             </div>
             <div className="border-t border-line py-4">
               <dt className="label">Experience</dt>

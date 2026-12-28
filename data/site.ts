@@ -5,13 +5,13 @@ export const profile = {
   headline:
     "Blending video editing, motion graphics and AI-powered creativity.",
   positioning:
-    "Short-form & Long-form Editing · AI-assisted Video Editing · Motion Graphics · Generative AI Visuals",
+    "YouTube & Podcast Editing · Short-form Content · AI-assisted Video Editing · Motion Graphics · Generative AI Visuals",
   location: "Mumbai, India",
   portraitAlt: "Portrait of Vedant Thakur",
 } as const;
 
 export const siteDescription =
-  "Mumbai-based Video Editor and AI Video Editor specializing in short-form and long-form content, AI-assisted video editing, motion graphics, SaaS animations and generative AI visual production.";
+  "Mumbai-based Video Editor and AI Video Editor specializing in YouTube videos, podcasts, short-form content, AI-assisted video editing, motion graphics, SaaS animations and generative AI visual production.";
 
 export const navLinks = [
   { label: "Work", href: "#work" },

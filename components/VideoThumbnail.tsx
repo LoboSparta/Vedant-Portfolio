@@ -8,6 +8,7 @@ interface VideoThumbnailProps {
   alt: string;
   className?: string;
   shape?: "vertical" | "landscape";
+  loading?: "lazy" | "eager";
 }
 
 /* CUSTOM PORTFOLIO THUMBNAILS */
@@ -52,6 +53,7 @@ export default function VideoThumbnail({
   alt,
   className = "",
   shape = "vertical",
+  loading = "lazy",
 }: VideoThumbnailProps) {
   const sources = sourcesFor(youtubeId, shape);
   const [index, setIndex] = useState(0);
@@ -66,7 +68,7 @@ export default function VideoThumbnail({
     <img
       src={sources[index]}
       alt={alt}
-      loading="lazy"
+      loading={loading}
       decoding="async"
       onError={tryNext}
       onLoad={(event) => {

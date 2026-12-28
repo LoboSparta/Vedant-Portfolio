@@ -1,6 +1,7 @@
 
 export type Category =
   | "Short-form Content"
+  | "YouTube Videos"
   | "Personal Projects"
   | "AI Visual Production";
 
@@ -17,20 +18,23 @@ export interface Project {
   featured?: boolean;
   priority?: Priority;
   brand?: string;
+  workflow?: string;
   description?: string;
   role?: string[];
   skills?: string[];
 }
 
 export interface ResolvedProject
-  extends Required<Omit<Project, "featured" | "brand">> {
+  extends Required<Omit<Project, "featured" | "brand" | "workflow">> {
   featured: boolean;
   brand?: string;
+  workflow?: string;
 }
 
 export const filters = [
   "All",
   "Short-form Content",
+  "YouTube Videos",
   "Personal Projects",
   "Podcast Editing",
   "AI Visual Production",
@@ -48,6 +52,11 @@ const categoryDefaults: Record<
     role: ["Video Editing", "Post-Production"],
     skills: ["Editing", "Motion Graphics", "Sound Design"],
   },
+  "YouTube Videos": {
+    description: "Long-form YouTube video editing.",
+    role: ["Video Editing"],
+    skills: ["Long-form Editing", "Visual Storytelling", "Pacing"],
+  },
   "Personal Projects": {
     description:
       "Independent creative projects exploring video editing, motion graphics and AI-powered production.",
@@ -63,6 +72,35 @@ const categoryDefaults: Record<
 };
 
 export const projects: Project[] = [
+  // YOUTUBE VIDEOS
+
+  {
+    id: "youtube-good-girl-tax",
+    title: "What Does It Cost to Be the Perfect Indian Daughter? — The “Good Girl” Tax",
+    category: "YouTube Videos",
+    youtubeId: "EimMBL_e2_I",
+    shape: "landscape",
+    priority: "featured",
+    brand: "Stree Smart by PhonePe Invest",
+    workflow: "Claude motion graphics · Higgsfield visuals",
+    description: "Long-form YouTube video exploring the expectations placed on Indian daughters and the cost of being the “good girl”. I edited the video, created AI-generated visuals using Higgsfield, and developed motion graphics using Claude.",
+    role: ["Video Editing", "AI Visual Production", "AI-assisted Motion Graphics"],
+    skills: ["Long-form Editing", "Claude", "Higgsfield", "Motion Graphics", "Visual Storytelling"],
+  },
+  {
+    id: "youtube-blind-dating-money",
+    title: "Blind Dating: Would You Date Someone With Different Money Habits?",
+    category: "YouTube Videos",
+    youtubeId: "KdHwAwabmcg",
+    shape: "landscape",
+    priority: "featured",
+    brand: "Why Get Rich by PhonePe Invest",
+    workflow: "Claude motion graphics",
+    description: "A long-form YouTube video exploring dating and differing financial habits. I edited the video and created all of its motion graphics using Claude.",
+    role: ["Video Editing", "AI-assisted Motion Graphics"],
+    skills: ["Long-form Editing", "Claude", "Motion Graphics", "Visual Storytelling"],
+  },
+
   // SHORT-FORM CONTENT
 
   {
