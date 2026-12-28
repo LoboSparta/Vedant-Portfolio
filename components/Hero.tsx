@@ -11,6 +11,15 @@ export default function Hero() {
     (item) => item.period.toLowerCase().includes("present")
   );
 
+  const previousExperience = experience.filter(
+    (item) => !item.period.toLowerCase().includes("present")
+  );
+
+  const roleGroups = [
+    { label: "Currently", items: currentExperience },
+    { label: "Previously", items: previousExperience },
+  ];
+
   return (
     <section id="top" className="relative overflow-hidden">
       <div className="hero-glow" aria-hidden="true" />
@@ -73,14 +82,14 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* PORTRAIT AND CURRENT ROLES */}
+          {/* PORTRAIT AND CAREER ROLES */}
 
           <div
             className="fade-up md:col-span-5 md:pl-6"
             style={{ animationDelay: "480ms" }}
           >
-            <div className="parallax-slow flex items-start gap-6 sm:gap-8">
-              <div className="relative w-[132px] shrink-0 sm:w-[168px]">
+            <div className="parallax-slow flex items-start gap-4 min-[375px]:gap-6 xl:gap-8">
+              <div className="relative w-[38%] max-w-[132px] shrink-0 sm:max-w-[168px]">
                 <span
                   aria-hidden="true"
                   className="absolute inset-0 translate-x-2 translate-y-2 rounded-[3px] border border-accent/60"
@@ -99,23 +108,27 @@ export default function Hero() {
                 </div>
               </div>
 
-              <div className="min-w-0 pt-1">
-                <p className="label">Currently</p>
+              <div className="min-w-0 flex-1 space-y-4 pt-1">
+                {roleGroups.filter((group) => group.items.length > 0).map((group) => (
+                  <div key={group.label}>
+                    <p className="label">{group.label}</p>
 
-                <ul className="mt-4 space-y-4">
-                  {currentExperience.map((item) => (
-                    <li key={item.company}>
-                      <p className="text-sm font-medium text-ink">
-                        {item.company}
-                      </p>
+                    <ul className="mt-2 space-y-3">
+                      {group.items.map((item) => (
+                        <li key={item.company}>
+                          <p className="break-words text-sm font-medium text-ink">
+                            {item.company}
+                          </p>
 
-                      <p className="mt-0.5 text-sm text-muted">
-                        {item.role}{" "}
-                        · {item.type}
-                      </p>
-                    </li>
-                  ))}
-                </ul>
+                          <p className="mt-0.5 text-sm text-muted">
+                            {item.role}{" "}
+                            · {item.type}
+                          </p>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
