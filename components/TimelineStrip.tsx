@@ -6,9 +6,11 @@ import VideoThumbnail from "./VideoThumbnail";
 import { getProjects } from "@/data/projects";
 import { longFormCollection } from "@/data/longform";
 
-type Clip =
-  | { kind: "tall"; id: string }
-  | { kind: "wide"; id: string };
+type Clip = {
+  kind: "tall" | "wide";
+  youtubeId?: string;
+  thumbnail?: string;
+};
 
 /* AUDIO WAVEFORM */
 
@@ -74,11 +76,12 @@ const clips: Clip[] = [];
 projects.forEach((project, index) => {
   clips.push({
     kind: project.shape === "landscape" ? "wide" : "tall",
-    id: project.youtubeId,
+    youtubeId: project.youtubeId,
+    thumbnail: project.thumbnail,
   });
   const podcastIndex = Math.floor(index / 2);
   if (index % 2 === 1 && podcasts[podcastIndex]) {
-    clips.push({ kind: "wide", id: podcasts[podcastIndex] });
+    clips.push({ kind: "wide", youtubeId: podcasts[podcastIndex] });
   }
 });
 
@@ -207,7 +210,8 @@ function VideoTrack() {
           style={{ left: `calc(var(--clip-h) * ${widthRatio} + ${gap}px)` }}
         >
           <VideoThumbnail
-            youtubeId={clip.id}
+            youtubeId={clip.youtubeId}
+            thumbnail={clip.thumbnail}
             alt=""
             loading="eager"
             compact

@@ -3,6 +3,7 @@
 
 import { useCallback, useEffect, useRef } from "react";
 import type { ResolvedProject } from "@/data/projects";
+import VideoThumbnail from "./VideoThumbnail";
 
 interface ProjectViewerProps {
   project: ResolvedProject | null;
@@ -47,7 +48,12 @@ export default function ProjectViewer({
 
   const isLandscape = project.shape === "landscape";
 
+  const isInstagram = Boolean(project.instagramId);
+  const watchUrl = project.instagramId
+    ? `https://www.instagram.com/reel/${project.instagramId}/`
+    : `https://www.youtube.com/watch?v=${project.youtubeId}`;
   const embedUrl = `https://www.youtube-nocookie.com/embed/${project.youtubeId}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+  const watchLabel = isInstagram ? "Watch on Instagram" : "Watch on YouTube";
 
   return (
     <div
@@ -118,14 +124,35 @@ export default function ProjectViewer({
                   : "aspect-[9/16] w-full max-w-[min(360px,32.625vh)]"
               }`}
             >
-              <iframe
-                key={project.id}
-                src={embedUrl}
-                title={project.title}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
-                className="absolute inset-0 h-full w-full"
-              />
+              {isInstagram ? (
+                <a
+                  href={watchUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${watchLabel}: ${project.title} (opens in a new tab)`}
+                  className="group absolute inset-0 block"
+                >
+                  <VideoThumbnail
+                    thumbnail={project.thumbnail}
+                    alt=""
+                    shape={project.shape}
+                    loading="eager"
+                  />
+                  <span className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/85 to-transparent" />
+                  <span className="absolute inset-x-2 bottom-3 flex min-h-[44px] items-center justify-center rounded-full bg-accent px-2 py-2 text-center text-sm font-semibold text-paper transition-colors group-hover:bg-ink">
+                    {watchLabel}
+                  </span>
+                </a>
+              ) : (
+                <iframe
+                  key={project.id}
+                  src={embedUrl}
+                  title={project.title}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                  className="absolute inset-0 h-full w-full"
+                />
+              )}
             </div>
           </div>
 
@@ -147,12 +174,12 @@ export default function ProjectViewer({
             </p>
 
             <a
-              href={`https://www.youtube.com/watch?v=${project.youtubeId}`}
+              href={watchUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-3 inline-flex min-h-[44px] items-center text-sm text-muted underline underline-offset-4 hover:text-ink"
             >
-              Watch on YouTube
+              {watchLabel}
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
 

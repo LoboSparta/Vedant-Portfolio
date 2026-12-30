@@ -9,27 +9,32 @@ export type Priority = "featured" | "good" | "secondary";
 
 export type VideoShape = "vertical" | "landscape";
 
-export interface Project {
+interface ProjectDetails {
   id: string;
   title: string;
   category: Category;
-  youtubeId: string;
   shape?: VideoShape;
   featured?: boolean;
   priority?: Priority;
   brand?: string;
   workflow?: string;
+  metric?: string;
   description?: string;
   role?: string[];
   skills?: string[];
 }
 
-export interface ResolvedProject
-  extends Required<Omit<Project, "featured" | "brand" | "workflow">> {
+type VideoSource =
+  | { youtubeId: string; instagramId?: never; thumbnail?: never }
+  | { instagramId: string; youtubeId?: never; thumbnail: string };
+
+export type Project = ProjectDetails & VideoSource;
+
+export type ResolvedProject = Required<
+  Omit<ProjectDetails, "featured" | "brand" | "workflow" | "metric">
+> & Pick<ProjectDetails, "brand" | "workflow" | "metric"> & {
   featured: boolean;
-  brand?: string;
-  workflow?: string;
-}
+} & VideoSource;
 
 export const filters = [
   "All",
@@ -48,7 +53,7 @@ const categoryDefaults: Record<
 > = {
   "Short-form Content": {
     description:
-      "Short-form content produced as part of BeerBiceps SkillHouse.",
+      "Short-form content produced for clients and professional projects.",
     role: ["Video Editing", "Post-Production"],
     skills: ["Editing", "Motion Graphics", "Sound Design"],
   },
@@ -142,12 +147,28 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: "forrest-baby-hippo",
+    title: "Baby Hippo Swimming Lesson",
+    category: "Short-form Content",
+    instagramId: "DhjRXr1OVM7",
+    thumbnail: "/images/forrest-baby-hippo.jpg",
+    shape: "vertical",
+    priority: "featured",
+    brand: "Forrest Galante",
+    workflow: "Forrest Galante",
+    metric: "1.5M+ views",
+    description:
+      "Edited this wildlife reel featuring Forrest Galante teaching a baby hippo in the water. Published on his official Instagram account and surpassed 1.5 million views.",
+    role: ["Video Editing"],
+    skills: ["Short-form Editing", "Visual Storytelling", "Pacing"],
+  },
+  {
     id: "skillhouse-ad-02",
     title: "Multi-Style AI Ad",
     category: "Short-form Content",
     youtubeId: "bay16F71V1Y",
     shape: "vertical",
-    priority: "featured",
+    priority: "good",
     brand: "BeerBiceps SkillHouse",
     description:
       "An advertisement combining AI-assisted visuals across multiple artistic styles.",
@@ -159,25 +180,19 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: "skillhouse-reel-02",
-    title: "TAU Robotics",
+    id: "forrest-markhor",
+    title: "The Magnificent Markhor",
     category: "Short-form Content",
-    youtubeId: "atyl-ero9is",
+    instagramId: "DhUSeDcuqGi",
+    thumbnail: "/images/forrest-markhor.jpg",
     shape: "vertical",
     priority: "good",
-    brand: "Dhaanessh.ai",
+    brand: "Forrest Galante",
+    workflow: "Forrest Galante · Video editing",
     description:
-      "A technology-focused short-form video featuring TAU Robotics, combining motion graphics and AI-assisted visuals. Produced as part of BeerBiceps SkillHouse.",
-    role: [
-      "Video Editing",
-      "Motion Graphics",
-      "AI Visual Production",
-    ],
-    skills: [
-      "Short-form Editing",
-      "Motion Graphics",
-      "AI-assisted Visuals",
-    ],
+      "Edited this wildlife reel spotlighting the markhor and its distinctive horns. Published on Forrest Galante's official Instagram account.",
+    role: ["Video Editing"],
+    skills: ["Short-form Editing", "Visual Storytelling", "Pacing"],
   },
   {
     id: "skillhouse-ad-03",
@@ -199,19 +214,6 @@ export const projects: Project[] = [
       "Motion Graphics",
       "AI-assisted Visuals",
     ],
-  },
-  {
-    id: "skillhouse-ad-04",
-    title: "AI-Assisted Promotional Ad",
-    category: "Short-form Content",
-    youtubeId: "-552kHvDo_U",
-    shape: "vertical",
-    priority: "good",
-    brand: "BeerBiceps SkillHouse",
-    description:
-      "A promotional advertisement incorporating AI-assisted visuals.",
-    role: ["Video Editing", "AI Visual Production"],
-    skills: ["Advertising", "AI-assisted Visuals"],
   },
   {
     id: "skillhouse-reel-03",

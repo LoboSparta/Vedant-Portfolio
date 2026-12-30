@@ -129,7 +129,7 @@ export default function ProjectGrid() {
                 <p className="mt-2 text-sm text-muted">
                   Reels, promotional advertisements,
                   motion graphics and AI-assisted videos
-                  produced at BeerBiceps SkillHouse.
+                  produced for clients and professional projects.
                 </p>
               </div>
             </Reveal>
