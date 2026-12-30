@@ -206,6 +206,8 @@ body::before {
   width: 100%;
   height: calc(var(--clip-h) + 24px);
   overflow: hidden;
+  /* Confine per-frame layout and paint work to the viewport-sized rail. */
+  contain: layout paint;
 }
 
 .video-track .video-clip {

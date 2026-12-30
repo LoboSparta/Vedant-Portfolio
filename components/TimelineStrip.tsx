@@ -64,7 +64,6 @@ function Waveform() {
 
 const GAP = 12;
 const CYCLE_MS = 90_000;
-const FRAME_MS = 1000 / 30;
 
 const projects = getProjects().filter(
   (project) => project.featured || project.shape === "landscape",
@@ -109,7 +108,16 @@ function VideoTrack() {
   useEffect(() => {
     const rail = track.current;
     if (!rail) return;
-    const tiles = Array.from(rail.querySelectorAll<HTMLElement>(".video-clip"));
+    const tiles = Array.from(
+      rail.querySelectorAll<HTMLElement>(".video-clip"),
+      (element, index) => ({
+        element,
+        cell: cells[index],
+        baseLeft: 0,
+        tileWidth: 0,
+        near: null as boolean | null,
+      }),
+    );
     if (!tiles.length) return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -118,7 +126,6 @@ function VideoTrack() {
     let width = 0;
     let period = 0;
     let frame = 0;
-    let lastPaint = 0;
     let inView = false;
 
     // Move ordinary positioned DOM tiles, never a wide transform/composited
@@ -126,29 +133,32 @@ function VideoTrack() {
     // WebKit can discard large animated surfaces while the page is scrolled.
     const paint = (now: number) => {
       if (period <= 0) return;
-      const phase = reduced.matches ? 0 : ((now - started) % CYCLE_MS) / CYCLE_MS;
+      const phase = reduced.matches
+        ? 0
+        : (Math.max(0, now - started) % CYCLE_MS) / CYCLE_MS;
       const offset = phase * period;
-      tiles.forEach((tile, index) => {
-        const cell = cells[index];
-        const left = cell.widthRatio * height + cell.gap - offset;
-        const tileWidth = ratio(cell.clip) * height;
-        // Do not continuously paint the dozens of thumbnails far outside
-        // the viewport; keep an extra margin so entering tiles are ready.
-        const near = left + tileWidth >= -430 && left <= width + 430;
+      for (const tile of tiles) {
+        const left = tile.baseLeft - offset;
+        // Only reposition tiles in or near the viewport. Geometry is cached
+        // on resize; visibility is written only when a tile enters or exits.
+        const near = left + tile.tileWidth >= -430 && left <= width + 430;
         if (near) {
-          tile.style.left = `${left.toFixed(2)}px`;
-          tile.style.visibility = "visible";
-        } else {
-          tile.style.visibility = "hidden";
+          tile.element.style.left = `${left.toFixed(3)}px`;
         }
-      });
-      lastPaint = now;
+        if (near !== tile.near) {
+          tile.element.style.visibility = near ? "visible" : "hidden";
+          tile.near = near;
+        }
+      }
     };
 
     const tick = (now: number) => {
       frame = 0;
       if (!inView || document.hidden || reduced.matches) return;
-      if (now - lastPaint >= FRAME_MS) paint(now);
+      // Follow the display refresh cadence rather than rounding it down to
+      // 30 fps. A 33 ms threshold can accidentally skip two 60 Hz frames,
+      // producing alternating holds and jumps even on a fast phone.
+      paint(now);
       frame = window.requestAnimationFrame(tick);
     };
 
@@ -170,9 +180,13 @@ function VideoTrack() {
     };
 
     const measure = () => {
-      height = tiles[0].getBoundingClientRect().height;
+      height = tiles[0].element.getBoundingClientRect().height;
       width = rail.clientWidth;
       period = periodRatio * height + periodGap;
+      for (const tile of tiles) {
+        tile.baseLeft = tile.cell.widthRatio * height + tile.cell.gap;
+        tile.tileWidth = ratio(tile.cell.clip) * height;
+      }
       paint(performance.now());
       syncViewport();
     };
