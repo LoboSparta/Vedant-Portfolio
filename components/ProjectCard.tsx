@@ -32,6 +32,7 @@ export default function ProjectCard({
       >
         <VideoThumbnail
           youtubeId={project.youtubeId}
+          thumbnail={project.thumbnail}
           alt=""
           shape={project.shape}
           className="transition-transform duration-700 ease-editorial group-hover:scale-[1.05]"

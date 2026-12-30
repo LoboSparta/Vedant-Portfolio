@@ -80,7 +80,7 @@ export const selectedClients = {
       name: "Forrest Galante",
       role: "Short-form Video Editor",
       description:
-        "Edited Instagram Reels, focusing on pacing, visual storytelling and audience engagement.",
+        "Edited published wildlife reels for Forrest Galante, including one that surpassed 1.5 million views on Instagram.",
     },
     {
       name: "Dr. Divya Cures",

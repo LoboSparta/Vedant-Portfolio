@@ -4,7 +4,8 @@
 import { useState } from "react";
 
 interface VideoThumbnailProps {
-  youtubeId: string;
+  youtubeId?: string;
+  thumbnail?: string;
   alt: string;
   className?: string;
   shape?: "vertical" | "landscape";
@@ -58,13 +59,14 @@ function sourcesFor(
 
 export default function VideoThumbnail({
   youtubeId,
+  thumbnail,
   alt,
   className = "",
   shape = "vertical",
   loading = "lazy",
   compact = false,
 }: VideoThumbnailProps) {
-  const sources = sourcesFor(youtubeId, shape, compact);
+  const sources = thumbnail ? [thumbnail] : sourcesFor(youtubeId ?? "", shape, compact);
   const [index, setIndex] = useState(0);
 
   const tryNext = () =>
