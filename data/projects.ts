@@ -18,6 +18,7 @@ interface ProjectDetails {
   priority?: Priority;
   brand?: string;
   workflow?: string;
+  metric?: string;
   description?: string;
   role?: string[];
   skills?: string[];
@@ -30,8 +31,8 @@ type VideoSource =
 export type Project = ProjectDetails & VideoSource;
 
 export type ResolvedProject = Required<
-  Omit<ProjectDetails, "featured" | "brand" | "workflow">
-> & Pick<ProjectDetails, "brand" | "workflow"> & {
+  Omit<ProjectDetails, "featured" | "brand" | "workflow" | "metric">
+> & Pick<ProjectDetails, "brand" | "workflow" | "metric"> & {
   featured: boolean;
 } & VideoSource;
 
@@ -154,7 +155,8 @@ export const projects: Project[] = [
     shape: "vertical",
     priority: "featured",
     brand: "Forrest Galante",
-    workflow: "Forrest Galante · 1.5M+ views",
+    workflow: "Forrest Galante",
+    metric: "1.5M+ views",
     description:
       "Edited this wildlife reel featuring Forrest Galante teaching a baby hippo in the water. Published on his official Instagram account and surpassed 1.5 million views.",
     role: ["Video Editing"],

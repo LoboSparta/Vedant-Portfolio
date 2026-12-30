@@ -68,13 +68,18 @@ export default function ProjectCard({
         </h3>
 
         <span
-          className={`${
+          className={`flex flex-wrap items-baseline gap-x-2 gap-y-1 ${
             isFeatured
               ? "text-xs text-accent"
               : "text-[11px] text-muted"
           }`}
         >
-          {project.workflow ?? project.category}
+          <span>{project.workflow ?? project.category}</span>
+          {project.metric && (
+            <span className="whitespace-nowrap font-semibold text-accent">
+              {project.metric}
+            </span>
+          )}
         </span>
       </div>
     </button>
